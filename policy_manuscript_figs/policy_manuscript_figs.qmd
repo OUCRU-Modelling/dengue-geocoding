@@ -1,0 +1,92 @@
+# Overview
+
+Generate the figures for the policy focused paper
+
+## Data processing and geographical harmonisation workflow.
+
+**Purpose:** The figure illustrates how dengue surveillance records in HCMC, BR VT and BD were cleaned, geocoded, reassigned to pre-reform geographical regions, and classified into point-level and aggregated-count datasets for joint modelling.
+
+Note: figures generated using [draw.io](https://draw.io)
+
+2 parts of the request
+
+- data preprocessing pipeline
+
+-  ![](../figures/posthoc-check/data-preprocessing.jpg){width="361"}
+
+- geographical harmonisation workflow
+
+![](../figures/posthoc-check/data-preprocessing.jpg){width="361"}
+
+## Geocoding accuracy and geographical discrepancies
+
+**Purpose**: Show agreement between recorded and geocoded. The figure should (not compulsory) include these components:
+
+- Agreement: Calculate and present the number (percentage) of records with matching and mismatching commune assignments among successfully geocoded cases.
+
+- Distance distribution: For mismatched records, calculate the geographical distance between the original and geocoded locations and present the distribution using a histogram.
+
+- Geographical map: Map the locations of mismatched records across the former HCMC to identify whether discrepancies are concentrated in particular areas.
+
+***Note:*** all of the comparisons are based on pre-reform datasets (i.e. before August 2025)
+
+### Agreement table
+
+```{r}
+source("policy_manuscript_figs/codes/geocode_agreement_tbl.R")
+geocode_agreement
+```
+
+save summary table
+
+```{r}
+# gtsave(geocode_agreement, "policy_manuscript_figs/figs/geocode_agreement_tbl.png", zoom=4)
+```
+
+### Distance distribution
+
+```{r}
+source("policy_manuscript_figs/codes/assignment_distance_plt.R")
+assignment_distance_plt
+```
+
+save distribution between mismatch raw- and assigned- lvl 3 polygons (i.e., commune)
+
+```{r}
+ggsave("policy_manuscript_figs/figs/assignment_distance.png", 
+       width = 10, height = 6, dpi = 200)
+```
+
+### Geographical map
+
+```{r}
+source("policy_manuscript_figs/codes/mismatch_geographical_plt.R")
+```
+
+Geographical distribution of mismatch. 
+```{r}
+geo_w_neighbors_plt_magfinied
+# ggsave("policy_manuscript_figs/figs/mismatch_geo_distribution_plt.jpeg",
+#        plot = geo_w_neighbors_plt_magfinied,
+#        width = 10, height = 6, dpi = 300)
+```
+
+Geographical distribution of mismatch neighbors vs non-neighbors
+```{r}
+geo_no_neighbors_plt_magnified
+geo_only_neighbors_plt_magnified
+```
+
+Some examples of specific mismatches
+```{r}
+example_neighbors_plt
+example_not_neighbors_plt
+```
+
+
+```{r}
+ggsave("policy_manuscript_figs/figs/example_mismatch_neighbors_plt.jpeg",
+       plot = example_neighbors_plt, width = 13, height = 7, dpi = 300)
+ggsave("policy_manuscript_figs/figs/example_mismatch_not_neighbors_plt.jpeg",
+       plot = example_not_neighbors_plt, width = 13, height = 7, dpi = 300)
+```
